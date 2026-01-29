@@ -1,0 +1,36 @@
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+@mixin custom-btn($color) {
+    background-color: $color;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    &:hover {
+        filter: brightness(1.2);
+        transform: translateY(-2px);
+    }
+}
+
+.card {
+    border: 2px solid $secondary-color;
+    .card-body {
+        @include flex-center;
+        h3 {
+            color: $primary-color;
+            font-family: $font-primary;
+        }
+        p {
+            font-family: $font-secondary;
+            color: #666;
+        }
+        button {
+            @include custom-btn($accent-color);
+        }
+    }
+}
